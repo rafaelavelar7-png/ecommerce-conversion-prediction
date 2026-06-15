@@ -1,7 +1,7 @@
 """
 E-commerce Conversion Prediction Pipeline
-Author: Rafael Avelar
-Email: rafael.avelar7@gmail.com
+Author: Leslie Avelar
+Email: leslie.calisto@gmail.com
 Date: 2026-06-15
 
 Pipeline completo: EDA → Modelo → Explicabilidade → Segmentação
