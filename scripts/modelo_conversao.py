@@ -11,7 +11,10 @@ from sklearn.metrics import (accuracy_score, precision_score, recall_score,
                              f1_score, confusion_matrix, ConfusionMatrixDisplay)
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-df = pd.read_csv(os.path.join(BASE, "ecommerce_conversao.csv"))
+ROOT = os.path.dirname(BASE)
+DATA = os.path.join(ROOT, "data")
+OUT = os.path.join(ROOT, "outputs")
+df = pd.read_csv(os.path.join(DATA, "ecommerce_conversao.csv"))
 
 # ---------------------------------------------------------------
 # Features escolhidas (5 mais importantes) + alvo
@@ -69,7 +72,7 @@ imp.sort_values().plot.barh(ax=ax, color="#28B463", edgecolor="white")
 ax.set_title("Feature Importance - RandomForest", fontweight="bold", fontsize=13)
 ax.set_xlabel("Importancia")
 plt.tight_layout()
-plt.savefig(os.path.join(BASE, "feat_imp.png"), dpi=130)
+plt.savefig(os.path.join(OUT, "feat_imp.png"), dpi=130)
 
 # ---------------------------------------------------------------
 # 5) Matriz de confusao
@@ -92,6 +95,6 @@ disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=["Nao comprou"
 disp.plot(ax=ax, cmap="Blues", colorbar=False)
 ax.set_title("Matriz de Confusao", fontweight="bold", fontsize=13)
 plt.tight_layout()
-plt.savefig(os.path.join(BASE, "matriz_conf.png"), dpi=130)
+plt.savefig(os.path.join(OUT, "matriz_conf.png"), dpi=130)
 
 print("\nGraficos salvos: feat_imp.png, matriz_conf.png")

@@ -7,7 +7,10 @@ import matplotlib.pyplot as plt
 import os
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-df = pd.read_csv(os.path.join(BASE, "ecommerce_conversao.csv"))
+ROOT = os.path.dirname(BASE)
+DATA = os.path.join(ROOT, "data")
+OUT = os.path.join(ROOT, "outputs")
+df = pd.read_csv(os.path.join(DATA, "ecommerce_conversao.csv"))
 
 print("="*70)
 print("DATASET: {} linhas, {} colunas".format(*df.shape))
@@ -71,6 +74,6 @@ ax.set_ylim(0, max(taxas) * 1.2)
 ax.grid(axis="y", linestyle="--", alpha=0.4)
 ax.spines[["top", "right"]].set_visible(False)
 plt.tight_layout()
-out_png = os.path.join(BASE, "graf_tempo.png")
+out_png = os.path.join(OUT, "graf_tempo.png")
 plt.savefig(out_png, dpi=130)
 print("\nGrafico salvo em: {}".format(out_png))

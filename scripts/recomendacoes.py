@@ -6,7 +6,10 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-df = pd.read_csv(os.path.join(BASE, "ecommerce_conversao.csv"))
+ROOT = os.path.dirname(BASE)
+DATA = os.path.join(ROOT, "data")
+OUT = os.path.join(ROOT, "outputs")
+df = pd.read_csv(os.path.join(DATA, "ecommerce_conversao.csv"))
 
 features = ["desconto_aplicado_percent", "visitante_recorrente",
             "tempo_site_minutos", "dispositivo", "valor_carrinho_reais"]
