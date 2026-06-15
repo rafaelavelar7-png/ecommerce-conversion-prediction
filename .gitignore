@@ -1,0 +1,27 @@
+# Environment
+.venv/
+venv/
+env/
+*.pyc
+__pycache__/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# OS
+.DS_Store
+*.swp
+*.swo
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Data (optional - uncomment if storing large datasets locally)
+# data/*.csv
+
+# Logs
+*.log
